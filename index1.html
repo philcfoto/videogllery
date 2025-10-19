@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YouTube Video Gallery</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+}
+.gallery {
+display: flex;
+flex-wrap: wrap;
+gap: 16px;
+}
+.video {
+flex: 1 1 300px;
+}
+</style>
+</head>
+<body>
+
+<h1>My YouTube Video Gallery</h1>
+<div class="gallery" id="videoGallery"></div>
+
+<script>
+// List of YouTube video IDs (replace these with your own IDs)
+const videos = [
+'62H6olhvkwM',
+'L7z7bMhBG_w',
+'GGGiVNt8c9I'
+];
+
+const gallery = document.getElementById('videoGallery');
+
+// Generate iframe for each video
+function createVideoIframe(videoId) {
+const iframe = document.createElement('iframe');
+iframe.width = '560';
+iframe.height = '315';
+iframe.src = `https://www.youtube.com/embed/${videoId}`;
+iframe.title = 'YouTube video';
+iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+iframe.allowFullscreen = true;
+return iframe;
+}
+
+// Add videos to gallery
+videos.forEach(id => {
+const div = document.createElement('div');
+div.className = 'video';
+div.appendChild(createVideoIframe(id));
+gallery.appendChild(div);
+});
+</script>
+
+</body>
+</html>
